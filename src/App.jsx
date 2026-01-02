@@ -1,10 +1,10 @@
 import React, { useState } from 'react';
-import { Menu, X, Github, Linkedin, Mail, ExternalLink, Code, Briefcase, User, Award } from 'lucide-react';
+import { Menu, X, Github, Linkedin, Mail, ExternalLink, Code, Briefcase, User, Award, Building2, MapPin, Calendar, Sun, Moon, Zap, Download, Smartphone, Server, Database, Layers } from 'lucide-react';
 
 export default function Portfolio() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState('home');
-
+  const [darkMode, setDarkMode] = useState(true);
 
 
   const projects = [
@@ -130,48 +130,48 @@ const borderStyles = [
 
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 text-white">
-      {/* Navigation */}
-      <nav className="fixed top-0 w-full bg-slate-900/95 backdrop-blur-sm z-50 border-b border-slate-700">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div className="min-h-screen bg-gradient-to-br from-slate-950 via-slate-900 to-slate-950 text-white">
+        {/* Navigation */}
+      <nav className="fixed top-0 w-full bg-slate-900/90 backdrop-blur-md z-50 border-b border-slate-800">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between items-center h-16">
-            <div className="text-2xl font-bold bg-gradient-to-r from-blue-400 to-purple-500 bg-clip-text text-transparent">
-              Portfolio
+            <div className="text-2xl font-bold">
+              <span className="bg-gradient-to-r from-cyan-400 via-blue-500 to-purple-600 bg-clip-text text-transparent">SV</span>
             </div>
-            
-            {/* Desktop Menu */}
-            <div className="hidden md:flex space-x-8">
-              {['home', 'about', 'skills', 'projects', 'experience', 'contact'].map((item) => (
+            <div className="hidden md:flex items-center space-x-1">
+              {['home', 'about', 'skills', 'experience', 'projects', 'contact'].map((item) => (
                 <button
                   key={item}
                   onClick={() => scrollToSection(item)}
-                  className={`capitalize hover:text-blue-400 transition-colors ${
-                    activeSection === item ? 'text-blue-400' : ''
+                  className={`capitalize px-4 py-2 rounded-lg transition-all duration-300 ${
+                    activeSection === item 
+                      ? 'bg-gradient-to-r from-cyan-500/20 to-blue-500/20 text-cyan-400 border border-cyan-500/30' 
+                      : 'text-slate-300 hover:text-white hover:bg-slate-800/50'
                   }`}
                 >
                   {item}
                 </button>
               ))}
+              <button onClick={() => setDarkMode(!darkMode)} className="ml-4 p-2 rounded-lg bg-slate-800 hover:bg-slate-700 transition-colors">
+                {darkMode ? <Sun size={20} /> : <Moon size={20} />}
+              </button>
             </div>
-
-            {/* Mobile Menu Button */}
-            <button
-              className="md:hidden"
-              onClick={() => setMenuOpen(!menuOpen)}
-            >
+            <button className="md:hidden p-2 rounded-lg hover:bg-slate-800 transition-colors" onClick={() => setMenuOpen(!menuOpen)}>
               {menuOpen ? <X size={24} /> : <Menu size={24} />}
             </button>
           </div>
         </div>
-
-        {/* Mobile Menu */}
         {menuOpen && (
-          <div className="md:hidden bg-slate-800 border-t border-slate-700">
-            {['home', 'about', 'skills', 'projects', 'experience', 'contact'].map((item) => (
+          <div className="md:hidden bg-slate-900/95 backdrop-blur-md border-t border-slate-800">
+            {['home', 'about', 'skills', 'experience', 'projects', 'contact'].map((item) => (
               <button
                 key={item}
                 onClick={() => scrollToSection(item)}
-                className="block w-full text-left px-4 py-3 capitalize hover:bg-slate-700 transition-colors"
+                className={`block w-full text-left px-6 py-3 capitalize transition-colors ${
+                  activeSection === item
+                    ? 'bg-gradient-to-r from-cyan-500/20 to-blue-500/20 text-cyan-400 border-l-4 border-cyan-500'
+                    : 'text-slate-300 hover:bg-slate-800/50 hover:text-white'
+                }`}
               >
                 {item}
               </button>
@@ -179,120 +179,129 @@ const borderStyles = [
           </div>
         )}
       </nav>
-
-      {/* Hero Section */}
-      <section id="home" className="pt-32 pb-20 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-6xl mx-auto text-center">
-          <div className="mb-8">
-            <div className="w-32 h-32 mx-auto bg-gradient-to-br from-blue-500 to-purple-600 rounded-full flex items-center justify-center text-5xl font-bold">
-              JD
+     {/* Hero */}
+      <section id="home" className="pt-32 pb-24 px-4 sm:px-6 lg:px-8 min-h-screen flex items-center">
+        <div className="max-w-7xl mx-auto text-center w-full">
+          <div className="mb-8 relative inline-block">
+            <div className="w-40 h-40 mx-auto rounded-full bg-gradient-to-br from-cyan-500 to-blue-600 flex items-center justify-center text-4xl font-bold border-4 border-cyan-500/30 shadow-2xl shadow-cyan-500/20">
+              SV
+            </div>
+            <div className="absolute -bottom-2 -right-2 bg-gradient-to-r from-cyan-500 to-blue-600 rounded-full p-3">
+              <Zap className="text-white" size={24} />
             </div>
           </div>
-          <h1 className="text-2xl sm:text-5xl md:text-6xl font-bold mb-6">
-            Hi, I'm <span className="bg-gradient-to-r from-blue-400 to-purple-500 bg-clip-text text-transparent">Shiva Varikuppala</span>
+          <h1 className="text-4xl sm:text-6xl md:text-7xl font-bold mb-6 leading-tight">
+            Hi, I'm <span className="bg-gradient-to-r from-cyan-400 via-blue-500 to-purple-600 bg-clip-text text-transparent">Shiva Varikuppala</span>
           </h1>
-          <p className="text-xs sm:text-xl md:text-xl mb-6 text-gray-500">
-            Full-Stack Developer specializing in <span className="bg-gradient-to-r from-blue-400 to-purple-500 bg-clip-text text-transparent">React, Next js and Node.js</span>
+          <p className="text-xl sm:text-2xl md:text-3xl mb-4 text-slate-300">Full-Stack Developer specializing in</p>
+          <p className="text-2xl sm:text-3xl md:text-4xl font-semibold mb-8">
+            <span className="bg-gradient-to-r from-cyan-400 to-blue-500 bg-clip-text text-transparent">React, MongoDB,</span>
+            <span className="text-slate-300"> and </span>
+            <span className="bg-gradient-to-r from-blue-500 to-purple-600 bg-clip-text text-transparent">Node.js</span>
           </p>
-          
-          <div className="flex justify-center gap-4 flex-wrap">
-            <button
-              onClick={() => scrollToSection('projects')}
-              className="px-8 py-3 bg-blue-600 hover:bg-blue-700 rounded-lg font-semibold transition-colors"
-            >
-              View Projects
+          <div className="flex justify-center gap-4 flex-wrap mb-12">
+            <button onClick={() => scrollToSection('contact')} className="group px-8 py-4 bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-600 hover:to-blue-700 rounded-xl font-semibold transition-all duration-300 transform hover:scale-105 shadow-lg shadow-cyan-500/30 flex items-center gap-2">
+              <Mail size={20} /> Get In Touch
             </button>
-            <button
-              onClick={() => scrollToSection('contact')}
-              className="px-8 py-3 bg-slate-700 hover:bg-slate-600 rounded-lg font-semibold transition-colors"
-            >
-              Contact Me
+            <button className="px-8 py-4 bg-slate-800/80 hover:bg-slate-700/80 border border-slate-600 hover:border-cyan-500/50 rounded-xl font-semibold transition-all duration-300 transform hover:scale-105 flex items-center gap-2">
+              <Download size={20} /> Download Resume
             </button>
+          </div>
+          <div className="flex justify-center gap-4">
+            {[
+              { icon: Linkedin, href: 'https://linkedin.com' },
+              { icon: Github, href: 'https://github.com' },
+              { icon: Mail, href: 'mailto:shiva@example.com' }
+            ].map((social, i) => (
+              <a key={i} href={social.href} target="_blank" rel="noopener noreferrer" className="p-4 bg-slate-800/60 hover:bg-slate-700/80 rounded-full transition-all duration-300 transform hover:scale-110 hover:shadow-lg hover:shadow-cyan-500/20 border border-slate-700 hover:border-cyan-500/50">
+                <social.icon size={24} />
+              </a>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* About Section */}
-      <section id="about" className="py-10 px-4 sm:px-6 lg:px-8 bg-slate-800/50">
-        <div className="max-w-6xl mx-auto">
-          <div className="flex items-center gap-3 mb-8">
-            <User className="text-blue-400" size={32} />
-            <h2 className="text-3xl sm:text-4xl font-bold">About Me</h2>
+    {/* About */}
+      <section id="about" className="py-10 px-4 sm:px-6 lg:px-8 bg-slate-900/50">
+        <div className="max-w-7xl mx-auto">
+          <div className="text-center mb-16">
+            <h2 className="text-4xl sm:text-5xl font-bold mb-4">About <span className="bg-gradient-to-r from-cyan-400 to-blue-500 bg-clip-text text-transparent">Me</span></h2>
+            <p className="text-slate-400 text-lg">Passionate full-stack developer focused on exceptional digital experiences</p>
           </div>
-          <div className="grid md:grid-cols-2 gap-8">
-            <div>
-              <p className="text-slate-300 text-lg mb-4">
-                I'm a Full Stack Developer with 3 years of professional experience in designing and developing web applications. I have a strong foundation in both frontend and backend technologies.
-              </p>
-              <p className="text-slate-300 text-lg">
-                My journey in software development has been driven by curiosity and a passion for problem-solving. I'm constantly learning new technologies and best practices to deliver high-quality solutions.
-              </p>
-            </div>
-            <div className="space-y-4">
-              <div className="flex items-start gap-3">
-                <Award className="text-blue-400 mt-1 flex-shrink-0" size={24} />
-                <div>
-                  <h3 className="font-semibold text-lg mb-1">Professional Growth</h3>
-                  <p className="text-slate-400">Continuously expanding expertise through hands-on projects and staying current with industry trends.</p>
-                </div>
-              </div>
-              <div className="flex items-start gap-3">
-                <Code className="text-purple-400 mt-1 flex-shrink-0" size={24} />
-                <div>
-                  <h3 className="font-semibold text-lg mb-1">Clean Code Advocate</h3>
-                  <p className="text-slate-400">Writing maintainable, scalable, and efficient code following best practices and design patterns.</p>
-                </div>
-              </div>
-              <div className="flex items-start gap-3">
-                <Briefcase className="text-green-400 mt-1 flex-shrink-0" size={24} />
-                <div>
-                  <h3 className="font-semibold text-lg mb-1">Team Collaboration</h3>
-                  <p className="text-slate-400">Experienced in agile environments, code reviews, and cross-functional team collaboration.</p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-  <section id="skills" className="py-16 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-6xl mx-auto">
-          <h2 className="text-3xl sm:text-4xl font-bold mb-4 text-center bg-gradient-to-r from-blue-400 to-purple-500 bg-clip-text text-transparent">
-            Modern Technologies
-          </h2>
-          <p className="text-slate-400 text-center mb-12">Skills & Expertise</p>
-          
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 place-items-center">
-            {skills.map((group, index) => (
-              <div
-                key={index}
-                className={`
-                  w-full max-w-sm
-                  min-h-[280px]
-                  flex flex-col
-                  rounded-xl
-                  border-2
-                  border-t-8
-                  p-6
-                  bg-slate-800/80
-                  backdrop-blur-sm
-                  transition-all duration-500
-                  hover:-translate-y-2
-                  hover:shadow-2xl
-                  hover:shadow-blue-500/20
-                  ${borderStyles[index % borderStyles.length]}
-                `}
-              >
-                <h3 className="text-xl font-semibold mb-6 text-white">
-                  {group.category}
+          <div className="grid lg:grid-cols-2 gap-12 items-start">
+            <div className="space-y-6">
+              <div className="bg-gradient-to-br from-slate-800/80 to-slate-900/80 backdrop-blur-sm rounded-2xl p-8 border border-slate-700/50 hover:border-cyan-500/30 transition-all duration-300">
+                <h3 className="text-2xl font-bold mb-4 flex items-center gap-3">
+                  <div className="p-2 bg-gradient-to-r from-cyan-500 to-blue-600 rounded-lg"><User size={24} /></div>
+                  Results-driven Software Developer
                 </h3>
+                <p className="text-slate-300 leading-relaxed mb-4">
+                  With <strong className="text-cyan-400">2+ years of experience</strong> in full-stack development, I specialize in building scalable web and mobile applications across React.js, React Native, and Node.js ecosystems.
+                </p>
+                <p className="text-slate-300 leading-relaxed">
+                  Successfully spearheaded development of <strong className="text-blue-400">OTT platforms, music players,</strong> and <strong className="text-purple-400">multiple websites</strong>, focusing on performance optimization and exceptional UX.
+                </p>
+              </div>
+              <div className="bg-gradient-to-br from-cyan-500/10 to-blue-600/10 rounded-2xl p-8 border border-cyan-500/20">
+                <div className="flex items-center gap-3 mb-4">
+                  <Building2 className="text-cyan-400" size={24} />
+                  <div>
+                    <p className="text-lg font-semibold text-white">Currently at</p>
+                    <p className="text-cyan-400 text-xl font-bold">Veniso Solutions Pvt Ltd</p>
+                  </div>
+                </div>
+                <p className="text-slate-300">Building innovative solutions using Next.js with App Routing, SSR, and SEO optimization.</p>
+              </div>
+            </div>
+            <div className="space-y-6">
+              {[
+                { icon: Code, title: 'Frontend Development', desc: 'Expert in React.js, Next.js, TypeScript, and Tailwind CSS.', gradient: 'from-cyan-500 to-blue-500' },
+                { icon: Smartphone, title: 'Mobile Development', desc: 'Specialized in React Native for cross-platform apps.', gradient: 'from-blue-500 to-purple-500' },
+                { icon: Server, title: 'Backend Development', desc: 'Proficient in Node.js, Express.js, and RESTful APIs.', gradient: 'from-purple-500 to-pink-500' },
+                { icon: Zap, title: 'Performance Optimization', desc: 'Focus on web performance, PWA, and image compression.', gradient: 'from-pink-500 to-red-500' }
+              ].map((item, i) => (
+                <div key={i} className="group bg-slate-800/60 backdrop-blur-sm rounded-xl p-6 border border-slate-700/50 hover:border-cyan-500/30 transition-all duration-300 hover:transform hover:scale-[1.02]">
+                  <div className="flex items-start gap-4">
+                    <div className={`p-3 bg-gradient-to-r ${item.gradient} rounded-lg flex-shrink-0 group-hover:scale-110 transition-transform duration-300`}>
+                      <item.icon size={28} className="text-white" />
+                    </div>
+                    <div>
+                      <h4 className="text-xl font-semibold mb-2 text-white group-hover:text-cyan-400 transition-colors">{item.title}</h4>
+                      <p className="text-slate-400 leading-relaxed">{item.desc}</p>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+    {/* Skills */}
+      <section id="skills" className="py-20 px-4 sm:px-6 lg:px-8">
+        <div className="max-w-7xl mx-auto">
+          <div className="text-center mb-16">
+            <h2 className="text-4xl sm:text-5xl font-bold mb-4">Technical <span className="bg-gradient-to-r from-cyan-400 to-blue-500 bg-clip-text text-transparent">Skills</span></h2>
+            <p className="text-slate-400 text-lg">Comprehensive expertise across the full development stack</p>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {[
+              { title: 'Frontend Development', icon: Code, gradient: 'from-cyan-500 to-blue-500', skills: ['HTML', 'CSS', 'JavaScript', 'TypeScript', 'React.js', 'Next.js', 'Tailwind CSS'] },
+              { title: 'Mobile Development', icon: Smartphone, gradient: 'from-blue-500 to-purple-500', skills: ['React Native', 'iOS Development', 'Android Development', 'Flutter'] },
+              { title: 'Backend Development', icon: Server, gradient: 'from-purple-500 to-pink-500', skills: ['Node.js', 'Express.js', 'RESTful APIs', 'WebSockets'] },
+              { title: 'Database & Tools', icon: Database, gradient: 'from-pink-500 to-red-500', skills: ['MongoDB', 'MySQL', 'Git', 'GitHub'] },
+              { title: 'Specialized Skills', icon: Layers, gradient: 'from-red-500 to-orange-500', skills: ['OTT Platforms', 'PWA', 'AMP', 'Performance'] }
+            ].map((cat, i) => (
+              <div key={i} className="group bg-gradient-to-br from-slate-800/80 to-slate-900/80 backdrop-blur-sm rounded-2xl p-6 border border-slate-700/50 hover:border-cyan-500/30 transition-all duration-500 hover:transform hover:-translate-y-2 hover:shadow-2xl hover:shadow-cyan-500/20">
+                <div className="flex items-center gap-3 mb-6">
+                  <div className={`p-3 bg-gradient-to-r ${cat.gradient} rounded-xl group-hover:scale-110 transition-transform duration-300`}>
+                    <cat.icon size={28} className="text-white" />
+                  </div>
+                  <h3 className="text-xl font-bold text-white group-hover:text-cyan-400 transition-colors">{cat.title}</h3>
+                </div>
                 <div className="flex flex-wrap gap-2">
-                  {group.items.map((skill, i) => (
-                    <span
-                      key={i}
-                      className="px-3 py-1 text-sm rounded-full bg-slate-700/60 text-slate-200 border border-slate-600/50
-                      transition-all duration-300 hover:scale-110 hover:bg-slate-600/80 hover:text-blue-400 hover:border-blue-400/50 cursor-pointer"
-                    >
+                  {cat.skills.map((skill, j) => (
+                    <span key={j} className="px-3 py-1.5 text-sm rounded-lg bg-slate-700/60 text-slate-200 border border-slate-600/50 transition-all duration-300 hover:scale-105 hover:bg-slate-600/80 hover:text-cyan-400 hover:border-cyan-400/50 cursor-pointer">
                       {skill}
                     </span>
                   ))}
@@ -303,7 +312,70 @@ const borderStyles = [
         </div>
       </section>
 
-    {/*  */}
+        {/* Experience */}
+      <section id="experience" className="py-10 px-4 sm:px-6 lg:px-8 bg-slate-900/50">
+        <div className="max-w-7xl mx-auto">
+          <div className="text-center mb-16">
+            <h2 className="text-4xl sm:text-5xl font-bold mb-4">Work <span className="bg-gradient-to-r from-cyan-400 to-blue-500 bg-clip-text text-transparent">Experience</span></h2>
+            <p className="text-slate-400 text-lg">Professional journey building innovative solutions</p>
+          </div>
+          <div className="relative">
+            <div className="absolute left-8 top-0 bottom-0 w-0.5 bg-gradient-to-b from-cyan-500 via-blue-500 to-purple-600 hidden md:block"></div>
+            <div className="space-y-12">
+              <div className="relative">
+                <div className="absolute left-6 top-8 w-5 h-5 bg-gradient-to-r from-cyan-500 to-blue-600 rounded-full border-4 border-slate-900 hidden md:block z-10"></div>
+                <div className="md:ml-20 bg-gradient-to-br from-slate-800/80 to-slate-900/80 backdrop-blur-sm rounded-2xl p-8 border-2 border-transparent hover:border-cyan-500/30 transition-all duration-500 hover:shadow-2xl hover:shadow-cyan-500/20">
+                  <div className="flex flex-col md:flex-row md:justify-between md:items-start mb-6">
+                    <div>
+                      <h3 className="text-2xl font-bold mb-2 bg-gradient-to-r from-cyan-400 to-blue-500 bg-clip-text text-transparent">Software Developer</h3>
+                      <div className="flex items-center gap-2 text-slate-300 mb-2">
+                        <Building2 size={18} className="text-cyan-400" />
+                        <span className="font-semibold">Veniso Solutions Pvt Ltd</span>
+                      </div>
+                    </div>
+                    <div className="flex flex-col md:items-end gap-2 mt-4 md:mt-0">
+                      <div className="flex items-center gap-2 text-slate-400">
+                        <MapPin size={16} className="text-cyan-400" />
+                        <span>Hyderabad, India</span>
+                      </div>
+                      <div className="flex items-center gap-2 text-slate-400">
+                        <Calendar size={16} className="text-cyan-400" />
+                        <span>April 2023 – Present</span>
+                      </div>
+                    </div>
+                  </div>
+                  <p className="text-slate-300 mb-6 leading-relaxed">Worked across full-stack web and mobile projects, focusing on performance, scalability, and user engagement.</p>
+                  <h4 className="text-lg font-semibold mb-4 text-white flex items-center gap-2">
+                    <Award className="text-cyan-400" size={20} /> Key Achievements
+                  </h4>
+                  <ul className="space-y-3 mb-6">
+                    {[
+                      'Developed multiple OTT platforms using React-Native with video streaming and payment gateways',
+                      'Engineered music player application with enhanced audio playback and offline support',
+                      'Built Next.js quiz platform with admin dashboard and CSV bulk upload',
+                      'Created Flutter Android TV app with WebSocket real-time communication',
+                      'Designed user retention strategies including PWA, push notifications, and rewards',
+                      'Migrated category pages to AMP, improving load speed and ad performance'
+                    ].map((ach, k) => (
+                      <li key={k} className="flex items-start gap-3 text-slate-300">
+                        <div className="flex-shrink-0 w-2 h-2 bg-gradient-to-r from-cyan-400 to-blue-500 rounded-full mt-2"></div>
+                        <span>{ach}</span>
+                      </li>
+                    ))}
+                  </ul>
+                  <div className="flex flex-wrap gap-2">
+                    {['React', 'Next.js', 'Node.js', 'Flutter', 'WebSockets', 'PWA', 'AMP'].map((tech, l) => (
+                      <span key={l} className="px-3 py-1.5 text-xs rounded-lg bg-slate-700/60 text-slate-200 border border-slate-600/50 hover:bg-gradient-to-r hover:from-cyan-500/20 hover:to-blue-500/20 hover:text-cyan-400 hover:border-cyan-400/50 transition-all duration-300">
+                        {tech}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
 
       {/* Projects Section */}
       <section id="projects" className="py-10 px-4 sm:px-6 lg:px-8 bg-slate-800/50">
@@ -338,65 +410,37 @@ const borderStyles = [
           </div>
         </div>
       </section>
-
-      {/* Experience Section */}
-      <section id="experience" className="py-10 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-6xl mx-auto">
-          <h2 className="text-3xl sm:text-4xl font-bold mb-12 text-center">Work Experience</h2>
-          <div className="space-y-8">
-            {experience.map((exp, index) => (
-              <div
-                key={index}
-                className="bg-slate-800/50 border border-slate-700 rounded-lg p-6 hover:border-purple-500 transition-colors"
-              >
-                <div className="flex flex-col sm:flex-row sm:justify-between sm:items-start mb-4">
-                  <div>
-                    <h3 className="text-2xl font-bold mb-1">{exp.role}</h3>
-                    <p className="text-blue-400 text-lg">{exp.company}</p>
+      {/* Contact */}
+      <section id="contact" className="py-20 px-4 sm:px-6 lg:px-8 bg-slate-900/50">
+        <div className="max-w-7xl mx-auto">
+          <div className="text-center mb-16">
+            <h2 className="text-4xl sm:text-5xl font-bold mb-4">Get In <span className="bg-gradient-to-r from-cyan-400 to-blue-500 bg-clip-text text-transparent">Touch</span></h2>
+            <p className="text-slate-300 text-lg max-w-2xl mx-auto">Open to discussing new projects, creative ideas, or opportunities.</p>
+          </div>
+          <div className="max-w-4xl mx-auto">
+            <div className="grid md:grid-cols-3 gap-6 mb-12">
+              {[
+                { icon: Mail, title: 'Email', value: 'shiva@example.com', href: 'mailto:shiva@example.com', gradient: 'from-cyan-500 to-blue-600' },
+                { icon: Github, title: 'GitHub', value: 'github.com/shiva', href: 'https://github.com', gradient: 'from-blue-500 to-purple-600' },
+                { icon: Linkedin, title: 'LinkedIn', value: 'linkedin.com/in/shiva', href: 'https://linkedin.com', gradient: 'from-purple-500 to-pink-600' }
+              ].map((contact, o) => (
+                <a key={o} href={contact.href} target="_blank" rel="noopener noreferrer" className="group bg-gradient-to-br from-slate-800/60 to-slate-900/60 backdrop-blur-sm rounded-xl p-6 border border-slate-700/50 hover:border-cyan-500/30 transition-all duration-500 hover:transform hover:-translate-y-2 hover:shadow-xl hover:shadow-cyan-500/20 text-center">
+                  <div className={`inline-flex p-4 bg-gradient-to-r ${contact.gradient} rounded-xl mb-4 group-hover:scale-110 transition-transform duration-300`}>
+                    <contact.icon size={28} className="text-white" />
                   </div>
-                  <span className="text-slate-400 mt-2 sm:mt-0">{exp.period}</span>
-                </div>
-                <p className="text-slate-300">{exp.description}</p>
-              </div>
-            ))}
+                  <h3 className="text-lg font-semibold mb-2 text-white group-hover:text-cyan-400 transition-colors">{contact.title}</h3>
+                  <p className="text-slate-400 text-sm break-all">{contact.value}</p>
+                </a>
+              ))}
+            </div>
+            <div className="text-center">
+              <a href="mailto:shiva@example.com" className="inline-flex items-center gap-3 px-8 py-4 bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-600 hover:to-blue-700 rounded-xl font-semibold transition-all duration-300 transform hover:scale-105 shadow-lg shadow-cyan-500/30 text-lg">
+                <Mail size={24} /> Send Me an Email
+              </a>
+            </div>
           </div>
         </div>
       </section>
-
-      {/* Contact Section */}
-      <section id="contact" className="py-20 px-4 sm:px-6 lg:px-8 bg-slate-800/50">
-        <div className="max-w-6xl mx-auto text-center">
-          <h2 className="text-3xl sm:text-4xl font-bold mb-8">Get In Touch</h2>
-          <p className="text-slate-300 text-lg mb-12 max-w-2xl mx-auto">
-            I'm always open to discussing new projects, creative ideas, or opportunities to be part of your vision.
-          </p>
-          <div className="flex justify-center gap-6 flex-wrap">
-            <a
-              href="mailto:john.doe@example.com"
-              className="flex items-center gap-2 px-6 py-3 bg-blue-600 hover:bg-blue-700 rounded-lg font-semibold transition-colors"
-            >
-              <Mail size={20} /> Email Me
-            </a>
-            <a
-              href="https://github.com"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center gap-2 px-6 py-3 bg-slate-700 hover:bg-slate-600 rounded-lg font-semibold transition-colors"
-            >
-              <Github size={20} /> GitHub
-            </a>
-            <a
-              href="https://linkedin.com"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center gap-2 px-6 py-3 bg-slate-700 hover:bg-slate-600 rounded-lg font-semibold transition-colors"
-            >
-              <Linkedin size={20} /> LinkedIn
-            </a>
-          </div>
-        </div>
-      </section>
-
       {/* Footer */}
       <footer className="py-8 px-4 border-t border-slate-700">
         <div className="max-w-6xl mx-auto text-center text-slate-400">
